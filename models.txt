@@ -1,0 +1,150 @@
+# Admin Dashboard Data Models
+
+## User
+- id: string
+- name: string
+- email: string
+- password: string (hashed)
+- role: "Admin" | "Manager" | "Employee" | "Vendor"
+- status: "Active" | "Pending" | "Blocked"
+- createdAt: Date
+- updatedAt: Date
+
+## Role
+- id: string
+- name: string
+- description: string
+- permissions: Permission[]
+- createdAt: Date
+- updatedAt: Date
+
+## Permission
+- id: string
+- name: string
+- description: string
+- module: string
+- createdAt: Date
+- updatedAt: Date
+
+## Task
+- id: string
+- title: string
+- description: string
+- assigneeId: string
+- priority: "High" | "Medium" | "Low"
+- status: "Pending" | "In Progress" | "Completed"
+- deadline: Date
+- createdById: string
+- createdAt: Date
+- updatedAt: Date
+
+## Leave
+- id: string
+- userId: string
+- leaveType: string
+- startDate: Date
+- endDate: Date
+- reason: string
+- status: "Pending" | "Approved" | "Rejected"
+- approvedById: string (optional)
+- createdAt: Date
+- updatedAt: Date
+
+## LeaveType
+- id: string
+- name: string
+- description: string
+- allowedDays: number
+- createdAt: Date
+- updatedAt: Date
+
+## Performance
+- id: string
+- userId: string
+- reviewerId: string
+- reviewPeriod: string
+- rating: number
+- strengths: string
+- weaknesses: string
+- goals: string
+- feedback: string
+- createdAt: Date
+- updatedAt: Date
+
+## Training
+- id: string
+- title: string
+- description: string
+- startDate: Date
+- endDate: Date
+- location: string
+- capacity: number
+- trainer: string
+- status: "Scheduled" | "In Progress" | "Completed" | "Cancelled"
+- createdAt: Date
+- updatedAt: Date
+
+## TrainingEnrollment
+- id: string
+- trainingId: string
+- userId: string
+- status: "Enrolled" | "Completed" | "Cancelled"
+- feedback: string (optional)
+- rating: number (optional)
+- createdAt: Date
+- updatedAt: Date
+
+## Asset
+- id: string
+- name: string
+- description: string
+- category: string
+- serialNumber: string
+- purchaseDate: Date
+- purchasePrice: number
+- condition: "New" | "Good" | "Fair" | "Poor"
+- status: "Available" | "Assigned" | "Maintenance" | "Disposed"
+- createdAt: Date
+- updatedAt: Date
+
+## AssetAssignment
+- id: string
+- assetId: string
+- userId: string
+- assignedDate: Date
+- returnDate: Date (optional)
+- condition: "Good" | "Fair" | "Poor" | "Damaged"
+- notes: string
+- createdAt: Date
+- updatedAt: Date
+
+## Quote
+- id: string
+- content: string
+- author: string
+- date: Date
+- isActive: boolean
+- createdAt: Date
+- updatedAt: Date
+
+## Attendance
+- id: string
+- userId: string
+- date: Date
+- checkIn: Date
+- checkOut: Date (optional)
+- status: "Present" | "Absent" | "Half Day" | "Late"
+- notes: string (optional)
+- createdAt: Date
+- updatedAt: Date
+
+## AuthLog
+- id: string
+- userId: string
+- action: string
+- status: string
+- ip: string
+- device: string
+- timestamp: Date
+
+## addition
