@@ -15,6 +15,9 @@ const { tokenTypes } = require('../../../config/tokens');
 const loginUserWithPhoneAndPassword = async (phoneNumber, password, location) => {
   const user = await userService.getUserByPhone(phoneNumber);
 
+  if (!user) {
+    throw new ApiError(httpStatus.UNAUTHORIZED, 'User not found');
+  }
   if (user.role === 'manager' || user.role === 'vendor') {
     throw new ApiError(httpStatus.FORBIDDEN, 'You are not allowed to login. Please contact admin.');
   }

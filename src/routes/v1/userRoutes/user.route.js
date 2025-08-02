@@ -6,6 +6,8 @@ const { userController } = require('../../../controllers/');
 
 const router = express.Router();
 
+// router.post('/seed', userController.createUser);
+
 // Root routes
 router
   .route('/')
